@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franco Ludvig | Blockchain Mentor & Dev</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --bg-dark: #09090b;
+            --accent: #00ffbd;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #818cf8, #c084fc, #2dd4bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.4);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+        }
+
+        .terminal-window {
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navegação -->
+    <nav class="fixed w-full z-50 px-6 py-4 flex justify-between items-center glass border-b border-white/5 top-0">
+        <div class="text-xl font-bold mono tracking-tighter flex items-center gap-2">
+            <div class="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center text-white text-sm">FL</div>
+            <span class="hidden sm:inline">FRANCO<span class="text-indigo-500">LUDVIG</span></span>
+        </div>
+        <div class="hidden md:flex gap-8 text-[11px] uppercase tracking-[0.2em] font-medium">
+            <a href="#about" class="hover:text-indigo-400 transition">Início</a>
+            <a href="#mentoria" class="hover:text-indigo-400 transition">Mentoria</a>
+            <a href="#stack" class="hover:text-indigo-400 transition">Stack</a>
+            <a href="#projects" class="hover:text-indigo-400 transition">Projetos</a>
+        </div>
+        <button id="connectWallet" class="px-5 py-2 bg-white text-black hover:bg-indigo-500 hover:text-white rounded-full text-xs font-bold transition flex items-center gap-2">
+            <i class="fa-solid fa-bolt"></i> CONECTAR
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="relative min-h-screen flex flex-col justify-center items-center px-6 pt-24 overflow-hidden">
+        <div class="hero-glow -top-20 -left-20"></div>
+        <div class="hero-glow bottom-0 -right-20"></div>
+        
+        <div class="max-w-5xl text-center z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[10px] mb-8 mono uppercase tracking-widest">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Disponível para Mentoria & Core Dev
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl font-bold leading-[1.1] mb-8 tracking-tight">
+                Franco Ludvig <br> 
+                <span class="gradient-text italic font-light">Mentor de Blockchain</span>
+            </h1>
+            
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
+                Transformando desenvolvedores em arquitetos Web3. Especialista em Ethereum, Smart Contracts e governança descentralizada.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-20">
+                <a href="#mentoria" class="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-bold transition">Começar Mentoria</a>
+                <a href="#projects" class="px-8 py-4 glass hover:bg-white/5 rounded-xl font-bold transition border-white/10">Ver Portfólio</a>
+            </div>
+
+            <!-- Terminal Simulado -->
+            <div class="w-full max-w-3xl mx-auto glass rounded-2xl overflow-hidden terminal-window relative border border-white/10">
+                <div class="bg-white/5 px-5 py-3 border-b border-white/10 flex justify-between items-center">
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                    </div>
+                    <span class="text-[10px] text-gray-500 mono">ludvig-mentor-v2.sh</span>
+                </div>
+                <div class="p-8 text-left mono text-sm sm:text-base min-h-[220px]" id="terminal">
+                    <p class="text-emerald-400 mb-2 font-bold inline-block mr-2">➜</p>
+                    <p class="text-white inline-block">whoami --mentor</p>
+                    <p class="text-gray-500 mt-2 ml-4">Nome: Franco Ludvig</p>
+                    <p class="text-gray-500 ml-4">Foco: Educação Web3, Segurança em Solidity, DApps escaláveis.</p>
+                    <p class="text-gray-500 ml-4 mb-4">Experiência: +5 anos em ecossistemas descentralizados.</p>
+                    
+                    <p class="text-indigo-400 mb-2 font-bold inline-block mr-2">➜</p>
+                    <p class="text-white inline-block">init --mentorship-session</p>
+                    <p class="text-emerald-400/80 mt-2 ml-4 animate-pulse">[LOAD] Preparando trilha de aprendizado personalizada...</p>
+                    <p class="text-white mt-4">$ <span class="animate-pulse">_</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentoria Section -->
+    <section id="mentoria" class="py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <div class="flex-1">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Acelere sua carreira na <span class="text-indigo-500">Web 3.0</span></h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Meu programa de mentoria é focado em prática real. Não apenas teoria, mas como codar, auditar e lançar protocolos que movem milhões em valor.
+                    </p>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                            <div>
+                                <span class="font-bold block">Code Review Privado</span>
+                                <span class="text-gray-500 text-sm">Análise linha a linha dos seus Smart Contracts.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                            <div>
+                                <span class="font-bold block">Roadmap Customizado</span>
+                                <span class="text-gray-500 text-sm">Do Zero ao Core Developer em redes EVM.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                            <div>
+                                <span class="font-bold block">Networking de Elite</span>
+                                <span class="text-gray-500 text-sm">Acesso direto a fundadores e investidores do ecossistema.</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <button class="w-full md:w-auto px-10 py-5 bg-white text-black font-bold rounded-2xl hover:scale-105 transition">Reservar Vaga de Mentoria</button>
+                </div>
+                <div class="flex-1 grid grid-cols-2 gap-4">
+                    <div class="glass p-6 rounded-3xl mt-8">
+                        <div class="text-3xl font-bold text-indigo-500 mb-2">50+</div>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mono">Alunos Mentorados</p>
+                    </div>
+                    <div class="glass p-6 rounded-3xl">
+                        <div class="text-3xl font-bold text-emerald-500 mb-2">10M+</div>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mono">TVL em Projetos</p>
+                    </div>
+                    <div class="glass p-6 rounded-3xl">
+                        <div class="text-3xl font-bold text-purple-500 mb-2">100%</div>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mono">Foco Prático</p>
+                    </div>
+                    <div class="glass p-6 rounded-3xl -mt-8">
+                        <div class="text-3xl font-bold text-yellow-500 mb-2">4.9/5</div>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mono">Avaliação Média</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="stack" class="py-32 bg-white/[0.02]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-3xl font-bold mb-4">Stack Tecnológica</h2>
+                <p class="text-gray-500">Ferramentas que domino e ensino aos meus mentorados.</p>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card -->
+                <div class="glass p-8 rounded-3xl card-hover border-white/5">
+                    <div class="w-12 h-12 bg-indigo-600/20 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-file-code text-indigo-400"></i>
+                    </div>
+                    <h3 class="font-bold mb-3">Smart Contracts</h3>
+                    <p class="text-gray-500 text-sm">Solidity, Vyper, OpenZeppelin, Foundry, Hardhat.</p>
+                </div>
+                <!-- Card -->
+                <div class="glass p-8 rounded-3xl card-hover border-white/5">
+                    <div class="w-12 h-12 bg-emerald-600/20 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-shield-virus text-emerald-400"></i>
+                    </div>
+                    <h3 class="font-bold mb-3">Auditoria</h3>
+                    <p class="text-gray-500 text-sm">Slither, Mythril, Invariant Testing, Formal Verification.</p>
+                </div>
+                <!-- Card -->
+                <div class="glass p-8 rounded-3xl card-hover border-white/5">
+                    <div class="w-12 h-12 bg-purple-600/20 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-cubes text-purple-400"></i>
+                    </div>
+                    <h3 class="font-bold mb-3">Infraestrutura</h3>
+                    <p class="text-gray-500 text-sm">The Graph, IPFS, Chainlink, Alchemy, Infura.</p>
+                </div>
+                <!-- Card -->
+                <div class="glass p-8 rounded-3xl card-hover border-white/5">
+                    <div class="w-12 h-12 bg-blue-600/20 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-code-branch text-blue-400"></i>
+                    </div>
+                    <h3 class="font-bold mb-3">Frontend Web3</h3>
+                    <p class="text-gray-500 text-sm">Next.js, Ethers.js, Wagmi, RainbowKit, Viem.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos & Mentoria em Ação -->
+    <section id="projects" class="py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-4xl font-bold">Projetos & Cases</h2>
+                    <p class="text-gray-500 mt-2">DApps desenvolvidos e protocolos mentorados.</p>
+                </div>
+                <a href="#" class="hidden md:block text-indigo-400 hover:text-indigo-300 font-bold mono text-sm underline underline-offset-8">VER GITHUB ↗</a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Case 1 -->
+                <div class="group relative overflow-hidden rounded-3xl glass p-8 border-white/10 card-hover">
+                    <div class="flex justify-between items-start mb-12">
+                        <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 rounded-full text-[10px] mono uppercase">Protocolo DeFi</span>
+                        <div class="flex gap-4">
+                            <i class="fa-brands fa-github text-xl text-gray-500 hover:text-white cursor-pointer transition"></i>
+                            <i class="fa-solid fa-external-link text-xl text-gray-500 hover:text-white cursor-pointer transition"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">Ludvig Finance</h3>
+                    <p class="text-gray-400 mb-8">Protocolo de empréstimo sub-colateralizado usando Zero-Knowledge Proofs para validar crédito on-chain.</p>
+                    <div class="flex gap-2">
+                        <span class="text-xs text-gray-500 mono bg-white/5 px-2 py-1 rounded">Solidity</span>
+                        <span class="text-xs text-gray-500 mono bg-white/5 px-2 py-1 rounded">Circom</span>
+                        <span class="text-xs text-gray-500 mono bg-white/5 px-2 py-1 rounded">Hardhat</span>
+                    </div>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="group relative overflow-hidden rounded-3xl glass p-8 border-white/10 card-hover">
+                    <div class="flex justify-between items-start mb-12">
+                        <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 rounded-full text-[10px] mono uppercase">DAO Infrastructure</span>
+                        <div class="flex gap-4">
+                            <i class="fa-brands fa-github text-xl text-gray-500 hover:text-white cursor-pointer transition"></i>
+                            <i class="fa-solid fa-external-link text-xl text-gray-500 hover:text-white cursor-pointer transition"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">Voto Imutável</h3>
+                    <p class="text-gray-400 mb-8">Plataforma de governança para comunidades locais, focada em UX simplificada para usuários não-cripto.</p>
+                    <div class="flex gap-2">
+                        <span class="text-xs text-gray-500 mono bg-white/5 px-2 py-1 rounded">Next.js</span>
+                        <span class="text-xs text-gray-500 mono bg-white/5 px-2 py-1 rounded">EIP-712</span>
+                        <span class="text-xs text-gray-500 mono bg-white/5 px-2 py-1 rounded">The Graph</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contato -->
+    <footer id="contact" class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12">
+                <div class="max-w-md">
+                    <div class="text-2xl font-bold mb-6 mono">FRANCO<span class="text-indigo-500">LUDVIG</span></div>
+                    <p class="text-gray-500 mb-8">Construindo a próxima camada da internet, um bloco por vez. Mentoria focada em resultados reais e soberania tecnológica.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-indigo-600 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-indigo-600 transition"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-indigo-600 transition"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-auto">
+                    <h4 class="font-bold mb-6 mono text-xs uppercase tracking-widest text-indigo-400">Newsletter Tech</h4>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="Seu melhor e-mail" class="bg-white/5 border border-white/10 px-4 py-3 rounded-xl focus:outline-none focus:border-indigo-500 flex-1 md:w-64">
+                        <button class="px-6 py-3 bg-white text-black font-bold rounded-xl hover:bg-indigo-500 hover:text-white transition">Assinar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-20 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] mono text-gray-600 uppercase tracking-tighter">
+                <p>© 2024 Franco Ludvig - Todos os direitos reservados.</p>
+                <div class="flex gap-8">
+                    <span>V. 2.0.1-STABLE</span>
+                    <span>GAS: 14 GWEI</span>
+                    <span>ETHEREUM MAINNET</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simulação de Conexão de Carteira
+        const connectBtn = document.getElementById('connectWallet');
+        connectBtn.addEventListener('click', () => {
+            if (connectBtn.innerText.includes('CONECTAR')) {
+                connectBtn.innerHTML = '<i class="fa-solid fa-check"></i> LUDVIG.ETH';
+                connectBtn.classList.remove('bg-white', 'text-black');
+                connectBtn.classList.add('bg-emerald-600', 'text-white');
+                
+                const terminal = document.getElementById('terminal');
+                const p = document.createElement('p');
+                p.className = "text-emerald-400 mt-2 animate-pulse";
+                p.innerText = "> Status: Conectado à carteira do usuário. Acesso à mentoria liberado.";
+                terminal.appendChild(p);
+            } else {
+                connectBtn.innerHTML = '<i class="fa-solid fa-bolt"></i> CONECTAR';
+                connectBtn.classList.add('bg-white', 'text-black');
+                connectBtn.classList.remove('bg-emerald-600', 'text-white');
+            }
+        });
+
+        // Efeito de escrita no terminal ao carregar
+        window.onload = () => {
+            console.log("Franco Ludvig Portfolio v2.0 Loaded");
+        };
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
